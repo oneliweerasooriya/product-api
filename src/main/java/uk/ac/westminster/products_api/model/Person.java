@@ -1,19 +1,19 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.model;
 
 public class Person {
     private String name;
     private String email;
 
-    private String getName(){
+    public String getName(){
         return name;
     }
-    private void setName(String name){
+    public void setName(String name){
         this.name = name;
     }
-    private String getEmail(){
+    public String getEmail(){
         return email;
     }
-    private void setEmail(String email){
+    public void setEmail(String email){
         this.email = email;
     }
 }

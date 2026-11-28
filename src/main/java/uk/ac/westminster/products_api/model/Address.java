@@ -1,4 +1,4 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.model;
 
 public class Address {
 
@@ -15,7 +15,9 @@ public class Address {
     }
 
     public String getStreet() { return street; }
+    public void setStreet(String street) { this.street = street; }
     public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
     public String getPostcode() { return postcode; }
+    public void setPostcode(String postcode) { this.postcode = postcode; }
 }
-

@@ -1,30 +1,33 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import uk.ac.westminster.products_api.model.Product;
+import uk.ac.westminster.products_api.service.ProductService;
 
 import java.util.List;
 
 @RestController
 public class ProductController {
-    @Autowired
-    private ProductService productService;
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
 
     @GetMapping("/products")
     public List<Product> getAllProducts(){
-        System.out.println(productService.getAllProducts() + "get method called");
          return productService.getAllProducts();
     }
 
-    @GetMapping("products/{id}")
+    @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id){
-        System.out.println(productService.getProductById(id) + "getProductById method called");
         return productService.getProductById(id).orElse(null);
     }
 
     @PostMapping("/products")
     public Product addProduct(@RequestBody Product product){
-        System.out.println(productService.addProduct(product) + "addProduct method called");
         return productService.addProduct(product);
     }
 
@@ -37,5 +40,9 @@ public class ProductController {
         return productService.findByName(name);
     }
 
-}
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
+    }
 
+}
