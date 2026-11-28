@@ -8,6 +8,7 @@ import uk.ac.westminster.products_api.model.DigitalProduct;
 import uk.ac.westminster.products_api.model.PhysicalProduct;
 import uk.ac.westminster.products_api.model.Product;
 import uk.ac.westminster.products_api.repository.interfaces.ProductRepository;
+import uk.ac.westminster.products_api.exception.ProductNotFoundException;
 
 @Service
 public class ProductService {
@@ -39,8 +40,9 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    public Optional<Product> getProductById(Long id) {
-        return productRepository.findById(id);
+    public Product getProductById(Long id) {
+        return productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public void deleteProduct (Long id){
